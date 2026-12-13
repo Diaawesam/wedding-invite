@@ -1,0 +1,27 @@
+/* Standalone base: the hosted viewer supplies these, a plain page does not. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --ds-page: #f6e7dc;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #f6e7dc;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    display: block;
+    min-height: 100vh;
+}
