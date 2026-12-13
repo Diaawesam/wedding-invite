@@ -418,6 +418,45 @@ body {
 
 .lan-closing { margin: 18px 0 0; font-size: 18px; color: #6b5334; }
 
+
+.lan-sound {
+    position: fixed;
+    top: 14px;
+    inset-inline-start: 14px;
+    z-index: 9;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 213, 155, 0.5);
+    background: rgba(8, 38, 34, 0.55);
+    color: #f2dcae;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: background 600ms ease, color 600ms ease, border-color 600ms ease, transform 160ms ease;
+}
+
+.lan-sound svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.lan-sound:hover { border-color: rgba(240, 213, 155, 0.85); }
+.lan-sound:active { transform: scale(0.93); }
+.lan-sound:focus-visible { outline: 2px solid #f0d59b; outline-offset: 3px; }
+
+.lan-page[data-phase='open'] .lan-sound {
+    background: rgba(253, 246, 230, 0.92);
+    border-color: rgba(192, 139, 62, 0.45);
+    color: #7a5320;
+    box-shadow: 0 4px 14px rgba(90, 60, 20, 0.18);
+}
+
 @media (min-width: 560px) {
     .lan-card { width: min(520px, 90vw); padding: 68px 40px 40px; }
     .lan-names-lg { font-size: 36px; }
