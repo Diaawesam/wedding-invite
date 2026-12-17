@@ -181,8 +181,27 @@ body.is-open .content { display: block; animation: fade-up 700ms cubic-bezier(0.
 .ayah .q { color: var(--gold-d); }
 .surah { margin: 14px 0 0; font-family: 'Cairo', sans-serif; font-size: 11.5px; color: var(--ink-soft); }
 
-.photo-card { padding: 12px; }
-.photo-card img { display: block; width: 100%; height: auto; border-radius: 8px; border: 3px solid var(--gold); }
+.photo-card { padding: 24px 14px 26px; }
+
+.polaroid-wrap { position: relative; margin-top: 12px; padding: 8px 0 4px; }
+
+.polaroid {
+    position: relative;
+    z-index: 2;
+    width: 87%;
+    margin: 0 auto;
+    padding: 14px;
+    background: #fffdf7;
+    border-radius: 2px;
+    box-shadow: 0 20px 36px -20px rgba(40, 10, 12, 0.65), 0 2px 6px rgba(40, 10, 12, 0.12);
+    transform: rotate(-3deg);
+}
+
+.polaroid img { display: block; width: 100%; height: auto; border-radius: 1px; }
+
+.polaroid-wrap .rose { position: absolute; z-index: 1; width: 106px; height: 106px; }
+.polaroid-wrap .rose-l { left: -13px; top: 44%; transform: rotate(-16deg); }
+.polaroid-wrap .rose-r { right: -13px; top: 20%; transform: rotate(198deg); }
 
 .names-lg { margin: 2px 0 0; font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: 34px; font-weight: 700; line-height: 1.75; color: var(--wine-l); }
 .names-lg .amp { font-family: 'Amiri', serif; font-weight: 400; color: var(--gold-d); font-size: 24px; padding: 0 6px; }
@@ -325,7 +344,7 @@ main.page { position: relative; z-index: 2; }
 
 .cover-card { animation: fade-up 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-.hearts { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hearts { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .heart-fall, .heart-fly { position: absolute; display: block; color: var(--cream); }
 .heart-fall { top: -34px; animation: heart-fall linear forwards; }
 .heart-fall svg, .heart-fly svg { width: 100%; height: 100%; display: block; }

@@ -416,7 +416,7 @@
         h.style.width = size + 'px';
         h.style.height = size + 'px';
         h.style.left = Math.random() * 94 + '%';
-        h.style.opacity = String(0.12 + Math.random() * 0.2);
+        h.style.opacity = String(0.1 + Math.random() * 0.15);
         h.style.animationDuration = (9 + Math.random() * 6).toFixed(1) + 's';
         h.appendChild(heartSvg());
         heartLayer.appendChild(h);
