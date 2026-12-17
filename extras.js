@@ -59,6 +59,30 @@
         return b;
     }
 
+    function copyText(text, done, fail) {
+        const fallback = () => {
+            const t = document.createElement('textarea');
+            t.value = text;
+            t.setAttribute('readonly', '');
+            t.style.position = 'fixed';
+            t.style.top = '-1000px';
+            document.body.appendChild(t);
+            t.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(t);
+            if (ok) done(); else if (fail) fail();
+        };
+        let settled = false;
+        const finish = (fn) => { if (settled) return; settled = true; clearTimeout(guard); fn(); };
+        const guard = setTimeout(() => finish(fallback), 1200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => finish(done), () => finish(fallback));
+        } else {
+            finish(fallback);
+        }
+    }
+
     function versePanel() {
         const p = panel('inv-verse');
         p.appendChild(rule());
@@ -130,25 +154,15 @@
         tg.rel = 'noopener';
 
         const copy = button('', ICON.link, 'انسخ الرابط');
-        copy.addEventListener('click', async () => {
-            const done = () => {
-                copy.querySelector('span').textContent = 'الرابط اتنسخ ✓';
-                setTimeout(() => { copy.querySelector('span').textContent = 'انسخ الرابط'; }, 2200);
-            };
-            try {
-                await navigator.clipboard.writeText(PAGE_URL);
-                done();
-            } catch (e) {
-                const t = document.createElement('textarea');
-                t.value = PAGE_URL;
-                t.setAttribute('readonly', '');
-                t.style.position = 'fixed';
-                t.style.opacity = '0';
-                document.body.appendChild(t);
-                t.select();
-                try { document.execCommand('copy'); done(); } catch (err) { window.prompt('انسخ الرابط:', PAGE_URL); }
-                document.body.removeChild(t);
-            }
+        copy.addEventListener('click', () => {
+            copyText(
+                PAGE_URL,
+                () => {
+                    copy.querySelector('span').textContent = 'الرابط اتنسخ ✓';
+                    setTimeout(() => { copy.querySelector('span').textContent = 'انسخ الرابط'; }, 2200);
+                },
+                () => window.prompt('انسخ الرابط:', PAGE_URL)
+            );
         });
 
         [wa, fb, tg, copy].forEach((b) => grid.appendChild(b));
@@ -377,21 +391,14 @@
         });
 
         const copy = button('', ICON.link, 'انسخ كلامي');
-        copy.addEventListener('click', async () => {
+        copy.addEventListener('click', () => {
             const text = compose();
             if (!text) {
                 note.textContent = 'اكتب تهنئتك الأول';
                 msg.focus();
                 return;
             }
-            const done = () => { note.textContent = 'كلامك اتنسخ ✓'; };
-            try {
-                await navigator.clipboard.writeText(text);
-                done();
-            } catch (e) {
-                msg.select();
-                try { document.execCommand('copy'); done(); } catch (err) { note.textContent = 'علّم على الكلام وانسخه بنفسك'; }
-            }
+            copyText(text, () => { note.textContent = 'كلامك اتنسخ ✓'; }, () => { note.textContent = 'علّم على الكلام وانسخه بنفسك'; });
         });
 
         const row = el('div', 'inv-guest-row');
