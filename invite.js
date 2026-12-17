@@ -68,6 +68,7 @@
         startMusic();
         window.scrollTo({ top: 0, behavior: 'auto' });
         document.getElementById('verse').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        requestAnimationFrame(() => { sizeAll(); setTimeout(sizeAll, 240); });
     };
 
     const close = () => {
