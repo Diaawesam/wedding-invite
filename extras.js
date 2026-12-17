@@ -290,7 +290,7 @@
         canvas.addEventListener('pointerdown', (e) => {
             painting = true;
             last = null;
-            canvas.setPointerCapture(e.pointerId);
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
             move(e);
         });
         canvas.addEventListener('pointermove', move);
@@ -362,7 +362,7 @@
 
         const note = el('p', 'inv-note', '');
 
-        const send = button('inv-btn--solid', ICON.whatsapp, 'ابعت التهنئة على واتساب');
+        const send = button('inv-btn--solid', ICON.whatsapp, 'ابعت على واتساب');
         send.addEventListener('click', () => {
             const text = compose();
             if (!text) {

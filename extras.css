@@ -72,7 +72,8 @@
 
 /* ---------- action buttons ---------- */
 
-.inv-actions { display: grid; gap: 10px; }
+.inv-actions-panel .inv-actions-wrap { display: grid; gap: 10px; }
+.inv-actions-panel > .inv-btn { width: 100%; }
 
 .inv-btn {
     display: inline-flex;
