@@ -178,12 +178,12 @@
         const h = canvas.height / dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, '#8a2b38');
-        g.addColorStop(0.5, '#6b1f2a');
-        g.addColorStop(1, '#4a1119');
+        g.addColorStop(0, '#771822');
+        g.addColorStop(0.5, '#6e1a23');
+        g.addColorStop(1, '#4e1318');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(220, 196, 150, 0.45)';
+        ctx.strokeStyle = 'rgba(233, 201, 174, 0.45)';
         ctx.lineWidth = 1;
         ctx.strokeRect(5.5, 5.5, w - 11, h - 11);
         ctx.fillStyle = 'rgba(255, 246, 226, 0.2)';
@@ -197,7 +197,7 @@
         ctx.fillStyle = 'rgba(253, 243, 224, 0.95)';
         ctx.font = '600 ' + Math.round(Math.min(w, h) * 0.16) + 'px Cairo, sans-serif';
         ctx.fillText('امسح', w / 2, h / 2 + Math.min(w, h) * 0.04);
-        ctx.fillStyle = 'rgba(220, 196, 150, 0.8)';
+        ctx.fillStyle = 'rgba(233, 201, 174, 0.8)';
         ctx.font = Math.round(Math.min(w, h) * 0.12) + 'px serif';
         ctx.fillText('✦', w / 2, h / 2 - Math.min(w, h) * 0.24);
     };
