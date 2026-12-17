@@ -44,28 +44,45 @@
         }, 60);
     };
 
+    const paintSound = () => {
+        soundBtn.classList.toggle('is-muted', muted);
+        soundBtn.classList.toggle('is-playing', started && !muted);
+        soundBtn.setAttribute('aria-pressed', String(muted));
+        soundBtn.setAttribute('aria-label', muted ? 'تشغيل الموسيقى' : 'كتم الموسيقى');
+    };
+
+    const play = (ms) => {
+        const p = music.play();
+        if (p && p.catch) p.catch(() => {});
+        fadeTo(0.5, ms);
+    };
+
     const startMusic = () => {
         if (started || muted) return;
         started = true;
         music.volume = 0;
-        const p = music.play();
-        if (p && p.catch) p.catch(() => {});
-        fadeTo(0.5, 1600);
+        play(1600);
+        paintSound();
     };
 
     soundBtn.addEventListener('click', () => {
+        // first tap on the disc starts the track, later taps mute and unmute
+        if (!started) {
+            muted = false;
+            started = true;
+            music.volume = 0;
+            play(900);
+            paintSound();
+            return;
+        }
         muted = !muted;
-        soundBtn.setAttribute('aria-pressed', String(muted));
-        soundBtn.setAttribute('aria-label', muted ? 'تشغيل الموسيقى' : 'كتم الموسيقى');
         if (muted) {
             fadeTo(0, 500);
             setTimeout(() => { if (muted) music.pause(); }, 520);
         } else {
-            started = true;
-            const p = music.play();
-            if (p && p.catch) p.catch(() => {});
-            fadeTo(0.5, 700);
+            play(700);
         }
+        paintSound();
     });
 
     /* ---------- open / close ---------- */

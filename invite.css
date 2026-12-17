@@ -265,6 +265,24 @@ body.is-open .close-top { display: inline-flex; }
     transition: transform 160ms ease, background 240ms ease;
 }
 .sound svg { width: 20px; height: 20px; display: block; }
+.sound .ico-off { display: none; }
+.sound.is-muted .ico-on { display: none; }
+.sound.is-muted .ico-off { display: block; }
+.sound.is-playing { border-color: var(--gold); }
+.sound.is-playing::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(208, 166, 92, 0.55);
+    animation: sound-ring 2.6s ease-out infinite;
+    pointer-events: none;
+}
+@keyframes sound-ring {
+    0% { transform: scale(0.9); opacity: 0.75; }
+    70% { transform: scale(1.28); opacity: 0; }
+    100% { opacity: 0; }
+}
 .sound:active { transform: scale(0.94); }
 .sound:hover { background: var(--wine-mid); }
 
@@ -338,6 +356,7 @@ main.page { position: relative; z-index: 2; }
     .cover-card { animation: none; }
     .card { opacity: 1 !important; transform: none !important; transition: none !important; }
     .heart-fall, .heart-fly { display: none !important; }
+    .sound.is-playing::after { animation: none; opacity: 0.45; }
 }
 
 /* ---------- the month and the map ---------- */
