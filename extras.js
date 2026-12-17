@@ -398,7 +398,11 @@
                 msg.focus();
                 return;
             }
-            copyText(text, () => { note.textContent = 'كلامك اتنسخ ✓'; }, () => { note.textContent = 'علّم على الكلام وانسخه بنفسك'; });
+            copyText(
+                text,
+                () => { note.textContent = 'كلامك اتنسخ ✓'; },
+                () => { msg.focus(); msg.select(); note.textContent = 'الكلام متعلّم عليه — دوس نسخ'; }
+            );
         });
 
         const row = el('div', 'inv-guest-row');
