@@ -439,6 +439,7 @@
     let autoOn = false;
     let autoRaf = 0;
     let lastT = 0;
+    let autoY = 0;
     let resumeT = 0;
 
     const maxY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -448,13 +449,15 @@
         if (!lastT) lastT = t;
         const dt = Math.min(0.1, (t - lastT) / 1000);
         lastT = t;
-        const y = window.scrollY + SPEED * dt;
-        if (y >= maxY() - 1) {
+        // keep our own position: adding to window.scrollY each frame loses the
+        // fraction on browsers that round the scroll offset, and the crawl stalls
+        autoY += SPEED * dt;
+        if (autoY >= maxY() - 1) {
             window.scrollTo(0, maxY());
             stopAuto(false);
             return;
         }
-        window.scrollTo(0, y);
+        window.scrollTo(0, autoY);
         autoRaf = requestAnimationFrame(autoStep);
     };
 
@@ -463,6 +466,7 @@
         if (!document.body.classList.contains('is-open')) return;
         if (window.scrollY >= maxY() - 2) return;
         autoOn = true;
+        autoY = window.scrollY;
         lastT = 0;
         autoRaf = requestAnimationFrame(autoStep);
     };
