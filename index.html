@@ -4,11 +4,11 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>دعوة فرح إيهاب وليلي</title>
-        <meta name="description" content="بكل الحب والفرح، نتشرف بدعوتكم لحضور حفل زفاف إيهاب وليلي — الثلاثاء ٢٧ أبريل ٢٠٢٧، الساعة ٧ مساءً، المعادي، القاهرة." />
-        <meta name="theme-color" content="#fbf3e9" />
+        <meta name="description" content="بكل الحب والفرح، نتشرف بدعوتكم لحضور حفل زفاف إيهاب وليلى — الثلاثاء ٢٧ أبريل ٢٠٢٧، الساعة ٧ مساءً، المعادي، القاهرة." />
+        <meta name="theme-color" content="#fbf3e4" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="دعوة فرح إيهاب وليلي" />
-        <meta property="og:description" content="بكل الحب والفرح، نتشرف بدعوتكم لحضور حفل زفاف إيهاب وليلي — الثلاثاء ٢٧ أبريل ٢٠٢٧، الساعة ٧ مساءً، المعادي، القاهرة." />
+        <meta property="og:description" content="بكل الحب والفرح، نتشرف بدعوتكم لحضور حفل زفاف إيهاب وليلى — الثلاثاء ٢٧ أبريل ٢٠٢٧، الساعة ٧ مساءً، المعادي، القاهرة." />
         <meta property="og:url" content="https://diaawesam.github.io/wedding-invite/" />
         <meta property="og:site_name" content="دعوة فرح إيهاب وليلي" />
         <meta property="og:image" content="https://diaawesam.github.io/wedding-invite/preview-card.png" />
@@ -17,12 +17,139 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://diaawesam.github.io/wedding-invite/preview-card.png" />
         <link rel="canonical" href="https://diaawesam.github.io/wedding-invite/" />
-        <link rel="stylesheet" href="style.css?v=4" />
-        <link rel="stylesheet" href="extras.css?v=4" />
+        <link rel="stylesheet" href="invite.css?v=1" />
     </head>
     <body>
-        <div id="root"></div>
-        <script src="app.js?v=4"></script>
-        <script src="extras.js?v=4"></script>
+        <div class="paper" aria-hidden="true"></div>
+
+        <button type="button" class="sound" id="sound" aria-label="كتم الموسيقى" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M17.9 6.1a8.1 8.1 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+
+        <button type="button" class="close-btn close-top" id="close-top">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>اقفل الدعوة</span>
+        </button>
+
+        <main class="page">
+            <section class="cover" id="cover">
+                <svg class="bldg" viewBox="0 0 260 170" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 150h244" />
+                        <path d="M34 150V72M46 150V72" />
+                        <path d="M34 72a6 6 0 0 1 12 0" />
+                        <path d="M40 66v-6M37.5 61.5 40 64l2.5-2.5" />
+                        <path d="M214 150V72M226 150V72" />
+                        <path d="M214 72a6 6 0 0 1 12 0" />
+                        <path d="M220 66v-6M217.5 61.5 220 64l2.5-2.5" />
+                        <path d="M55 150v-46h40v46M165 150v-46h40v46" />
+                        <path d="M66 150v-18a9 9 0 0 1 18 0v18M176 150v-18a9 9 0 0 1 18 0v18" />
+                        <path d="M95 150V78h70v72" />
+                        <path d="M95 78a35 35 0 0 1 70 0" />
+                        <path d="M92 78h76" />
+                        <path d="M130 43v-9M127 37.5 130 40.5l3-3" />
+                        <path d="M119 150v-26a11 11 0 0 1 22 0v26" />
+                        <path d="M55 112h40M165 112h40" />
+                        <path d="M80 150h100M72 156h116" />
+                    </g>
+                    <circle cx="130" cy="31" r="2.6" fill="currentColor" />
+                </svg>
+
+                <p class="eyebrow">دَعْوَةُ فَرَح</p>
+                <h1 class="cover-names">إيهاب <span class="amp">و</span> ليلى</h1>
+                <p class="cover-date">الثلاثاء ٢٧ أبريل ٢٠٢٧ · المعادي، القاهرة</p>
+                <button type="button" class="open-btn" id="open">افتح الدعوة</button>
+                <p class="cover-hint">الموسيقى بتبدأ مع الفتح</p>
+            </section>
+
+            <section class="content" id="content">
+                <article class="card" id="verse">
+                    <div class="divider"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z" fill="currentColor"/></svg><span></span></div>
+                    <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                    <p class="ayah"><span class="q">﴿</span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً<span class="q">﴾</span></p>
+                    <p class="surah">من سورة الروم، الآية ٢١</p>
+                </article>
+
+                <article class="card" id="hero">
+                    <div class="divider"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z" fill="currentColor"/></svg><span></span></div>
+                    <h2 class="names-lg">إيهاب <span class="amp">و</span> ليلى</h2>
+                    <p class="lead">بكل الحب والفرح، نتشرف بدعوتكم لحضور حفل زفافنا</p>
+                    <dl class="facts">
+                        <div><dt>التاريخ</dt><dd>الثلاثاء ٢٧ أبريل ٢٠٢٧</dd></div>
+                        <div><dt>الوقت</dt><dd>الساعة ٧ مساءً</dd></div>
+                        <div><dt>المكان</dt><dd>المعادي، القاهرة</dd></div>
+                    </dl>
+                </article>
+
+                <article class="card" id="countdown-card">
+                    <h2 class="section-title">العد التنازلي</h2>
+                    <p class="section-sub">لفرحنا</p>
+                    <div class="countdown" id="countdown">
+                        <div class="cd-cell"><span class="cd-num" id="cd-d">—</span><span class="cd-lab">يوم</span></div>
+                        <div class="cd-cell"><span class="cd-num" id="cd-h">—</span><span class="cd-lab">ساعة</span></div>
+                        <div class="cd-cell"><span class="cd-num" id="cd-m">—</span><span class="cd-lab">دقيقة</span></div>
+                    </div>
+                </article>
+
+                <article class="card" id="calendar-card">
+                    <h2 class="section-title">الموعد</h2>
+                    <p class="section-sub">خلّي الفرح في تقويمك</p>
+                    <div class="stack">
+                        <a class="btn btn--wine" href="event.ics" download="wedding-ehab-laila.ics" type="text/calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="15.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M3.4 10h17.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13v5M9.6 15.4h4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>أضف إلى التقويم</span></a>
+                        <a class="btn" id="gcal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="15.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M3.4 10h17.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 15.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>جوجل كالندر</span></a>
+                    </div>
+                </article>
+
+                <article class="card" id="place-card">
+                    <h2 class="section-title">المكان</h2>
+                    <p class="section-sub">نستقبلكم هنا</p>
+                    <p class="place-line">المكان: <b>المعادي، القاهرة</b></p>
+                    <a class="btn" id="map" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.4-6.1 6.4-10.6A6.4 6.4 0 0 0 5.6 10.4C5.6 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.3" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>افتح المكان على الخريطة</span></a>
+                </article>
+
+                <article class="card" id="share-card">
+                    <h2 class="section-title">شارك الدعوة</h2>
+                    <p class="section-sub">ابعت اللينك لأصحابك</p>
+                    <div class="grid2" id="share-grid">
+                        <a class="btn" id="sh-wa" href="#" target="_blank" rel="noopener"><span>واتساب</span></a>
+                        <a class="btn" id="sh-fb" href="#" target="_blank" rel="noopener"><span>فيسبوك</span></a>
+                        <a class="btn" id="sh-tg" href="#" target="_blank" rel="noopener"><span>تليجرام</span></a>
+                        <button type="button" class="btn" id="sh-copy"><span>انسخ الرابط</span></button>
+                    </div>
+                </article>
+
+                <article class="card" id="scratch-card">
+                    <h2 class="section-title">امسح واكتشف</h2>
+                    <p class="section-sub">مرّر صباعك على كل مربع</p>
+                    <div class="scratch-grid" id="scratch"></div>
+                    <button type="button" class="reveal-all" id="reveal-all">اكشف الكل</button>
+                </article>
+
+                <article class="card" id="guest-card">
+                    <div class="divider"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z" fill="currentColor"/></svg><span></span></div>
+                    <h2 class="section-title">دفتر التهنئة</h2>
+                    <p class="section-sub">اكتب تهنئتك وتوصل على واتساب — من غير حساب ولا تسجيل</p>
+                    <div class="guest">
+                        <input class="field" id="g-name" type="text" placeholder="اسمك (اختياري)" aria-label="اسمك" />
+                        <textarea class="field" id="g-msg" rows="3" placeholder="تهنئتك لإيهاب وليلى..." aria-label="تهنئتك"></textarea>
+                        <div class="grid2">
+                            <button type="button" class="btn btn--wine" id="g-send"><span>ابعت على واتساب</span></button>
+                            <button type="button" class="btn" id="g-copy"><span>انسخ كلامي</span></button>
+                        </div>
+                        <p class="note" id="g-note"></p>
+                    </div>
+                </article>
+
+                <div class="close-row">
+                    <button type="button" class="close-btn" id="close-bottom">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        <span>اقفل الدعوة وارجع للفانوس</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <audio id="music" src="music.mp3" loop preload="none"></audio>
+        <script src="invite.js?v=1"></script>
     </body>
 </html>
