@@ -197,7 +197,7 @@ body.is-open .content { display: block; animation: fade-up 700ms cubic-bezier(0.
     transform: rotate(-3deg);
 }
 
-.polaroid img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; border-radius: 1px; }
 
 .polaroid-wrap .rose { position: absolute; z-index: 1; width: 106px; height: 106px; }
 .polaroid-wrap .rose-l { left: -13px; top: 44%; transform: rotate(-16deg); }
