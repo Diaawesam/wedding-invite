@@ -1,0 +1,235 @@
+/* Additions on top of the lantern invitation. Prefixed inv- so nothing here can touch a lan- rule. */
+
+.inv-panel {
+    position: relative;
+    width: min(362px, 92vw);
+    margin: 16px 0 0;
+    padding: 24px 18px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, var(--paper) 0%, #fdf4e2 58%, #f8ead0 100%);
+    color: var(--ink);
+    text-align: center;
+    box-shadow:
+        0 0 0 1px rgba(192, 139, 62, 0.5),
+        0 18px 44px -28px rgba(58, 44, 28, 0.55);
+    animation: inv-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes inv-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+
+.inv-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    color: var(--brass);
+}
+
+.inv-rule span {
+    display: block;
+    width: 54px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192, 139, 62, 0.7), transparent);
+}
+
+.inv-rule svg { width: 11px; height: 11px; display: block; }
+
+.inv-label {
+    margin: 0 0 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #a9702a;
+}
+
+/* ---------- the verse ---------- */
+
+.inv-verse .inv-basmala {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: #8a6122;
+}
+
+.inv-ayah {
+    margin: 0;
+    font-size: 21px;
+    line-height: 2.1;
+    color: var(--ink);
+}
+
+.inv-ayah .inv-quote { color: var(--brass); font-size: 20px; }
+
+.inv-surah {
+    margin: 14px 0 0;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    color: #a9702a;
+}
+
+/* ---------- action buttons ---------- */
+
+.inv-actions { display: grid; gap: 10px; }
+
+.inv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 16px;
+    border: 1px solid rgba(192, 139, 62, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 253, 246, 0.92);
+    color: #8a6122;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 200ms ease, border-color 200ms ease, color 200ms ease, transform 150ms ease;
+}
+
+.inv-btn:hover { background: #fffdf6; border-color: var(--brass); color: #6d4a16; }
+.inv-btn:active { transform: scale(0.98); }
+.inv-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.inv-btn svg { width: 17px; height: 17px; flex: none; }
+
+.inv-btn--solid {
+    background: linear-gradient(180deg, #d7a558, #c08b3e);
+    border-color: #a9702a;
+    color: #fffaf0;
+    box-shadow: 0 10px 22px -14px rgba(109, 74, 22, 0.9);
+}
+
+.inv-btn--solid:hover { background: linear-gradient(180deg, #dcae63, #b9822f); color: #fffdf6; }
+
+.inv-place {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #5b4a33;
+}
+
+.inv-place b { font-weight: 400; color: var(--ink); }
+
+.inv-note {
+    margin: 12px 0 0;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11px;
+    color: #9a7c4e;
+    min-height: 14px;
+}
+
+/* ---------- share ---------- */
+
+.inv-share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- scratch to reveal ---------- */
+
+.inv-scratch-head {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: var(--ink);
+}
+
+.inv-scratch-sub {
+    margin: 0 0 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    color: #9a7c4e;
+}
+
+.inv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.inv-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fdf7ea;
+    box-shadow: inset 0 0 0 1px rgba(192, 139, 62, 0.45);
+}
+
+.inv-tile-inner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #6b5334;
+}
+
+.inv-tile-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+.inv-tile-inner.is-ayah { font-size: 12px; color: #7a5320; }
+
+.inv-tile canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+    transition: opacity 520ms ease;
+}
+
+.inv-tile.is-open canvas { opacity: 0; pointer-events: none; }
+
+.inv-reveal-all {
+    margin: 14px 0 0;
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    color: #a9702a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+@media (min-width: 560px) {
+    .inv-panel { width: min(520px, 90vw); padding: 28px 34px; }
+    .inv-ayah { font-size: 23px; }
+    .inv-tile-inner { font-size: 14px; }
+    .inv-tile-inner.is-ayah { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inv-panel { animation: none !important; }
+}
+
+/* ---------- guestbook (WhatsApp, no server) ---------- */
+
+.inv-guest { display: grid; gap: 10px; text-align: start; }
+
+.inv-field {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(192, 139, 62, 0.5);
+    border-radius: 10px;
+    background: rgba(255, 253, 246, 0.95);
+    color: var(--ink);
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    resize: none;
+}
+
+.inv-field::placeholder { color: #b09a76; font-family: 'Cairo', sans-serif; font-size: 12.5px; }
+.inv-field:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(192, 139, 62, 0.16); }
+
+.inv-guest .inv-btn { width: 100%; }
+
+.inv-guest-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
