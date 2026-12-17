@@ -87,6 +87,20 @@ body.is-open .cover { display: none; }
 
 .bldg { width: min(280px, 78vw); height: auto; display: block; color: var(--wine); }
 
+.cover-photo {
+    position: relative;
+    width: min(320px, 80vw);
+    margin: 0;
+    padding: 6px;
+    background: var(--paper);
+    border: 1px solid rgba(176, 141, 87, 0.75);
+    border-radius: 2px;
+    box-shadow: 0 16px 34px -26px rgba(74, 17, 25, 0.85);
+}
+
+.cover-photo picture { display: block; }
+.cover-photo img { display: block; width: 100%; height: auto; border-radius: 1px; }
+
 .eyebrow {
     margin: 16px 0 0;
     font-family: 'Cairo', sans-serif;
