@@ -346,6 +346,7 @@ main.page { position: relative; z-index: 2; }
 
 .hearts { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .heart-fall, .heart-fly { position: absolute; display: block; color: var(--gold); }
+.heart-fall.is-clear { opacity: 0 !important; }
 .heart-fall { top: -34px; animation: heart-fall linear forwards; }
 .heart-fall svg, .heart-fly svg { width: 100%; height: 100%; display: block; }
 

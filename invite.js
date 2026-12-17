@@ -423,13 +423,32 @@
         h.addEventListener('animationend', () => h.remove());
     };
 
+    let clearTimer = null;
+
+    /* keep falling hearts off the action buttons so nothing sits on top of a tap target */
+    const clearButtons = () => {
+        const kids = heartLayer.children;
+        if (!kids.length) return;
+        const btns = Array.prototype.slice.call(document.querySelectorAll('.btn'));
+        const rects = btns.map((b) => b.getBoundingClientRect())
+            .filter((r) => r.bottom > -40 && r.top < window.innerHeight + 40);
+        Array.prototype.forEach.call(kids, (h) => {
+            if (!rects.length) { h.classList.remove('is-clear'); return; }
+            const r = h.getBoundingClientRect();
+            const hit = rects.some((q) => r.right > q.left && r.left < q.right && r.bottom > q.top && r.top < q.bottom);
+            h.classList.toggle('is-clear', hit);
+        });
+    };
+
     const heartsOn = () => {
         if (calm() || heartTimer) return;
         heartTimer = setInterval(fallHeart, 700);
+        clearTimer = setInterval(clearButtons, 250);
         fallHeart();
     };
 
     const heartsOff = () => {
+        if (clearTimer) { clearInterval(clearTimer); clearTimer = null; }
         if (heartTimer) { clearInterval(heartTimer); heartTimer = null; }
         heartLayer.textContent = '';
     };
